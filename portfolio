@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abby Gorrell – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident student developer; a little romantic, mostly clear
+   IDEA: a night garden where the flowers are code
+   PICTURE: hero canvas of lilies drawing themselves stroke by stroke
+   COLOUR and TYPE: black night, lily magenta lead, throat green support, pollen orange accent; Instrument Serif + DM Sans
+   LAYOUT: full-bleed hero, then about, projects grid, experience, contact */
+:root{color-scheme:dark;--bg:#050405;--card:#121012;--line:rgba(255,255,255,.12);--ink:#f4efe6;--mute:#b7aeb3;--pink:#e2347f;--green:#c4e85c;--orange:#f08a3c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px);margin-bottom:28px}
+h2 i,h1 i{color:var(--pink)}
+h3{font-size:28px}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:12px max(5vw,16px);background:rgba(5,4,5,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .logo{font-family:"Instrument Serif",serif;font-size:24px;text-decoration:none}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--mute);padding:10px 10px;font-size:15px;border-radius:8px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:rgba(255,255,255,.06)}
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;padding:0 max(5vw,16px) clamp(32px,6vw,72px);max-width:1240px;width:100%;margin:0 auto;
+  background:linear-gradient(transparent,rgba(5,4,5,.85) 40%);padding-top:80px}
+.hero h1{font-size:clamp(52px,10vw,120px)}
+.hero p{font-size:clamp(17px,2vw,21px);color:var(--mute);max-width:560px;margin:14px 0 22px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;
+  border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.btn.main{background:var(--ink);color:#000;border-color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.band{padding:clamp(56px,7vw,100px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about p{font-size:18px;margin:0 0 16px;max-width:64ch}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts span:first-child{color:var(--mute)}
+.facts span:last-child{text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:0;overflow:hidden}
+.card.feat .fig{position:relative;min-height:340px;background:#000}
+.card.feat .fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.card.feat .body{padding:28px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.card p{margin:0;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink);margin:0 6px 6px 0}
+.tag.win{border-color:var(--orange);color:var(--orange)}
+.when{font-size:14px;color:var(--mute)}
+.card a.more{margin-top:auto;font-weight:500;color:var(--green);text-decoration:none}
+.jobs{display:grid;gap:0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.job b{font-weight:500;font-size:18px}
+.job .d{color:var(--mute);white-space:nowrap;text-align:right}
+.job .w{color:var(--mute)}
+.contact{text-align:center}
+.contact p{color:var(--mute);font-size:18px;max-width:52ch;margin:0 auto 26px}
+.contact .btns{justify-content:center}
+footer{padding:28px 16px 40px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:800px){.about{grid-template-columns:1fr}.card.feat{grid-template-columns:1fr}}
+@media(max-width:600px){nav .links a{padding:10px 7px;font-size:14px}nav .logo{font-size:20px}
+  .job{grid-template-columns:1fr}.job .d{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top">Abby Gorrell</a>
+  <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Work</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="heroC" aria-label="Lilies drawn with code"></canvas>
+  <div class="txt">
+    <h1>Hi, I'm <i>Abby.</i></h1>
+    <p>Computer Science &amp; AI student at Ohio University. I like building things that are useful, a little bit pretty, and sometimes both.</p>
+    <div class="btns"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="https://github.com/AbbyGorrell7">GitHub</a></div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About <i>me</i></h2>
+      <p>I'm a CS &amp; AI major at Ohio University, graduating in May 2028. I grew up in Shadyside, Ohio, where I graduated as salutatorian and won an OVAC softball championship.</p>
+      <p>Most recently my team took 3rd place at Hackpalachia, a rural health hackathon in Athens. Outside of class I work at United Bank and Domino's, so I know how to juggle a lot at once.</p>
+    </div>
+    <div class="facts">
+      <div><span>School</span><span>Ohio University</span></div>
+      <div><span>Degree</span><span>BS Computer Science &amp; AI</span></div>
+      <div><span>Graduating</span><span>May 2028</span></div>
+      <div><span>GPA</span><span>3.43</span></div>
+      <div><span>Clubs</span><span>Society of Women Engineers, Chemistry Club</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects" style="padding-top:0">
+  <div class="wrap">
+    <h2>Things I've <i>built</i></h2>
+    <div class="grid">
+      <article class="card feat">
+        <div class="fig"><canvas id="featC" aria-label="Close-up coded lilies"></canvas></div>
+        <div class="body">
+          <span class="when">Winter 2026</span>
+          <h3>Coded Lilies</h3>
+          <p>A generative art piece that draws lilies stroke by stroke. Every petal is hundreds of thin lines placed with math, with spots, curled tips and soft glowing edges. No images are used at all.</p>
+          <div><span class="tag">JavaScript</span><span class="tag">HTML Canvas</span><span class="tag">Generative art</span></div>
+          <button class="btn" id="regrow" style="align-self:flex-start;color:var(--ink);font:inherit;cursor:pointer">Regrow the flowers</button>
+        </div>
+      </article>
+      <article class="card">
+        <span class="when">Nov 2026</span>
+        <h3>Rural Reachout</h3>
+        <div><span class="tag win">3rd place, Hackpalachia</span></div>
+        <p>A team project from a one-day rural health hackathon in Athens, Ohio. I led brainstorming and shaped the ideas and features the team built.</p>
+      </article>
+      <article class="card">
+        <span class="when">In progress</span>
+        <h3>Location-Based Decision App</h3>
+        <p>An app that helps you make decisions based on where you are.</p>
+      </article>
+      <article class="card">
+        <span class="when">Fall 2025</span>
+        <h3>Boop Strategic Game</h3>
+        <p>A strategy board game built in code.</p>
+      </article>
+      <article class="card">
+        <span class="when">Spring 2025</span>
+        <h3>Music Shuffle Randomness Analysis</h3>
+        <p>A look at whether music shuffle is actually random.</p>
+      </article>
+      <article class="card">
+        <span class="when">Spring 2024</span>
+        <h3>Terminal RPG</h3>
+        <p>A role-playing game you play right in the terminal.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience" style="padding-top:0">
+  <div class="wrap">
+    <h2>Where I've <i>worked</i></h2>
+    <div class="jobs">
+      <div class="job"><b>Sales Associate / Teller</b><span class="d">May 2026 – now</span><span class="w">United Bank · Wheeling, WV</span></div>
+      <div class="job"><b>Team Member / Driver</b><span class="d">Oct 2025 – now</span><span class="w">Domino's · Athens, OH</span></div>
+      <div class="job"><b>Culinary Services Team Member</b><span class="d">Oct 2024 – Oct 2025</span><span class="w">Ohio University · Athens, OH</span></div>
+      <div class="job"><b>Crew Member</b><span class="d">May – Aug 2025</span><span class="w">Chipotle · St. Clairsville, OH</span></div>
+      <div class="job"><b>Front End Bagger / Cashier</b><span class="d">Jul 2023 – Aug 2024</span><span class="w">Kroger · Moundsville, WV</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <h2>Let's <i>talk</i></h2>
+    <p>I'm looking for software engineering and AI internships. I'm also open to building websites for small businesses.</p>
+    <div class="btns"><a class="btn main" href="https://github.com/AbbyGorrell7">github.com/AbbyGorrell7</a></div>
+  </div>
+</section>
+
+<footer>Made by Abby Gorrell · The flowers are code</footer>
+
+<script>
+{
+const R=(a,b)=>a+Math.random()*(b-a);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const mix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+const mul=(c,f)=>[c[0]*f,c[1]*f,c[2]*f];
+const rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+const PAL={
+  stargazer:{body:[220,28,112],edge:[255,214,238],throat:[196,232,92],spot:[96,0,36],spots:60},
+  white:{body:[246,240,232],edge:[255,255,255],throat:[206,228,120],spot:[210,96,40],spots:25},
+  yellow:{body:[250,206,52],edge:[255,240,170],throat:[226,140,36],spot:[160,64,16],spots:20},
+  red:{body:[214,56,32],edge:[250,150,96],throat:[240,170,60],spot:[100,16,8],spots:30},
+  pink:{body:[196,84,200],edge:[246,204,246],throat:[232,222,150],spot:[110,24,84],spots:35},
+  leaf:{body:[54,140,58],edge:[150,210,110],throat:[84,164,70],spot:[0,0,0],spots:0}
+};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function Garden(cv,mode){
+  const ctx=cv.getContext('2d');
+  let W=0,H=0,S=1,K=1,ops=[],idx=0,lastW=-1;
+  function pp(p,u,v){
+    const along=p.len*(u-p.rec*u*u*u);
+    const shape=Math.pow(Math.sin(Math.PI*Math.pow(u,0.72)),0.9)*(1-0.12*u);
+    const side=v*p.wid*shape,bend=p.curl*u*u*p.len;
+    const c=Math.cos(p.ang),s=Math.sin(p.ang);
+    return [p.cx+along*c-(side+bend)*s,p.cy+along*s+(side+bend)*c];
+  }
+  function petal(p,pal,shade,hairs){
+    const n=Math.round(200*Math.max(.6,p.len/(140*K)));
+    for(let i=0;i<n;i++){
+      const v=R(-1,1),uEnd=R(.86,1),ph=R(0,6.28),wob=R(.01,.035),t=Math.abs(v);
+      ops.push(()=>{
+        ctx.lineWidth=.75*K;let prev=pp(p,.02,v);
+        for(let k=1;k<=12;k++){
+          const u=.02+(uEnd-.02)*k/12,pt=pp(p,u,v+wob*Math.sin(u*9+ph));
+          const col=(t<.24&&u<.58)?mix(pal.throat,pal.body,sstep(.25,.58,u)):mix(pal.body,pal.edge,Math.max(sstep(.62,1,t),sstep(.8,1,u)*.6));
+          ctx.strokeStyle=rgba(mul(col,shade),.32);
+          ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(pt[0],pt[1]);ctx.stroke();prev=pt;
+        }
+      });
+    }
+    for(let i=0;i<pal.spots;i++){
+      const u=R(.14,.6),v=R(-.65,.65),r=R(.6,1.9)*K;
+      ops.push(()=>{const q=pp(p,u,v);ctx.fillStyle=rgba(mul(pal.spot,shade),.75);ctx.beginPath();ctx.arc(q[0],q[1],r,0,6.283);ctx.fill();});
+    }
+    for(let i=0;i<hairs;i++){
+      const u=R(.06,.96),sg=Math.random()<.5?-1:1,len=R(2,10)*K;
+      ops.push(()=>{
+        const a=pp(p,u,sg*.98),b=pp(p,u,sg*.75),f=pp(p,Math.min(1,u+.03),sg*.98);
+        let nx=a[0]-b[0],ny=a[1]-b[1];const nl=Math.hypot(nx,ny)||1;nx/=nl;ny/=nl;
+        let tx=f[0]-a[0],ty=f[1]-a[1];const tl=Math.hypot(tx,ty)||1;tx/=tl;ty/=tl;
+        ctx.globalCompositeOperation='lighter';ctx.strokeStyle=rgba(mul(pal.edge,shade),.22);ctx.lineWidth=.55*K;
+        ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[0]+(nx*.8+tx*.45)*len,a[1]+(ny*.8+ty*.45)*len);ctx.stroke();
+        ctx.globalCompositeOperation='source-over';
+      });
+    }
+  }
+  function lily(cx,cy,size,pal,rot){
+    const ps=[];
+    for(let i=0;i<6;i++) ps.push({i,cx,cy,ang:rot+i*Math.PI/3+R(-.12,.12),len:size*R(.82,1.04),wid:size*(i%2?R(.3,.36):R(.24,.3)),curl:R(-.22,.22),rec:R(.12,.3)});
+    ps.filter(p=>p.i%2).forEach(p=>petal(p,pal,.78,80));
+    ps.filter(p=>!(p.i%2)).forEach(p=>petal(p,pal,1,100));
+    for(let i=0;i<7;i++){
+      const pist=i===6,a=rot+R(0,6.283),L=size*(pist?R(.7,.8):R(.5,.72)),bend=R(-.4,.4);
+      ops.push(()=>{
+        const ex=cx+Math.cos(a)*L,ey=cy+Math.sin(a)*L,mx=cx+Math.cos(a+bend)*L*.55,my=cy+Math.sin(a+bend)*L*.55;
+        ctx.strokeStyle=pist?'rgba(190,230,140,.85)':'rgba(220,240,190,.75)';ctx.lineWidth=(pist?1.6:1.1)*K;
+        ctx.beginPath();ctx.moveTo(cx,cy);ctx.quadraticCurveTo(mx,my,ex,ey);ctx.stroke();
+        ctx.fillStyle=pist?'rgba(170,210,110,.95)':'rgba(196,92,30,.95)';
+        ctx.beginPath();ctx.ellipse(ex,ey,(pist?3:5)*K,(pist?3:1.8)*K,a+Math.PI/2,0,6.283);ctx.fill();
+      });
+    }
+  }
+  function stem(x0,y0,x1,y1){
+    const mx=lerp(x0,x1,.5)+R(-30,30)*K,my=lerp(y0,y1,.5);
+    for(let j=0;j<6;j++){
+      const off=R(-2.5,2.5)*K;
+      ops.push(()=>{ctx.strokeStyle=rgba(mix([40,110,40],[120,190,80],Math.random()),.45);ctx.lineWidth=K;
+        ctx.beginPath();ctx.moveTo(x0+off,y0);ctx.quadraticCurveTo(mx+off,my,x1+off*.4,y1);ctx.stroke();});
+    }
+    const t=R(.3,.75),u=1-t,side=Math.random()<.5?-1:1;
+    petal({cx:u*u*x0+2*u*t*mx+t*t*x1,cy:u*u*y0+2*u*t*my+t*t*y1,ang:-Math.PI/2+side*R(.5,1.1),len:R(90,150)*K,wid:R(11,16)*K,curl:side*R(.05,.2),rec:.1},PAL.leaf,.85,0);
+  }
+  function resize(){
+    const d=Math.min(2,devicePixelRatio||1);
+    W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  }
+  function build(){
+    resize();ops=[];idx=0;
+    ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+    const fl=[];
+    if(mode==='bouquet'){
+      // flowers sit in the upper part so the name has room below
+      const narrow=W<700;
+      S=narrow?Math.min(W,H*.7):Math.min(W*.6,H*.85);K=S/700;
+      const cx=narrow?W/2:W*.66,cy=narrow?H*.34:H*.42,rx=S*.3,ry=S*.3;
+      const names=['white','red','yellow','pink','white','stargazer','yellow','white','red'].sort(()=>Math.random()-.5);
+      let tries=0;
+      while(fl.length<8&&tries<600){tries++;
+        const a=R(0,6.283),r=Math.sqrt(Math.random()),x=cx+Math.cos(a)*rx*r,y=cy+Math.sin(a)*ry*r,size=S*R(.17,.22);
+        if(fl.every(f=>Math.hypot(f.x-x,f.y-y)>S*.19)) fl.push({x,y,size,pal:PAL[names[fl.length]]});
+      }
+      fl.forEach(f=>stem(cx+R(-12,12)*K,H*1.02,f.x,f.y));
+    }else{
+      S=Math.min(W,H*1.1);K=S/700;
+      [[.32,.34,.42],[.76,.46,.44],[.4,.84,.4]].forEach(s=>fl.push({x:W*s[0],y:H*s[1],size:S*s[2]*R(.95,1.08),pal:PAL.stargazer}));
+      fl.forEach(f=>stem(f.x+R(-40,40)*K,H*1.1,f.x,f.y));
+    }
+    fl.sort((a,b)=>a.size-b.size).forEach(f=>lily(f.x,f.y,f.size,f.pal,R(0,6.283)));
+  }
+  function frame(){
+    if(idx<ops.length){
+      const end=Math.min(ops.length,idx+(reduce?ops.length:Math.ceil(ops.length/(60*6))));
+      for(;idx<end;idx++) ops[idx]();
+    }
+    requestAnimationFrame(frame);
+  }
+  const ro=new ResizeObserver(()=>{if(Math.abs(cv.clientWidth-lastW)>40){lastW=cv.clientWidth;build();}});
+  ro.observe(cv);
+  requestAnimationFrame(frame);
+  return {build};
+}
+
+const hero=Garden(document.getElementById('heroC'),'bouquet');
+const feat=Garden(document.getElementById('featC'),'close');
+document.getElementById('regrow').addEventListener('click',()=>{feat.build();});
+}
+</script>
+</body>
+</html>
